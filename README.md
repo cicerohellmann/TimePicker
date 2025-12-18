@@ -1,4 +1,5 @@
 # TimePicker
+<img width="369" height="256" alt="Screenshot 2025-12-18 at 16 07 31" src="https://github.com/user-attachments/assets/de90b5a3-5f79-401c-8f88-cc88c6917439" />
 
 This repository contains:
 
