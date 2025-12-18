@@ -24,6 +24,31 @@ import kotlinx.coroutines.flow.filter
 
 private const val REPEAT_BLOCK = 10_000
 
+/**
+ * A wheel-style time picker implemented with two snap-scrolling columns (hours and minutes).
+ *
+ * The picker behaves like an “infinite” wheel by repeating the underlying lists internally.
+ * Changes are reported immediately via [onValueChange]. Optionally, you can show confirm/cancel
+ * actions via [onConfirm] / [onCancel].
+ *
+ * @param value Current time value.
+ * @param onValueChange Called whenever the selected hour or minute changes.
+ * @param modifier Modifier applied to the outer container.
+ * @param is24Hour When `true`, hours are `0..23`. When `false`, the hour wheel shows `0..11`
+ * and [value.hour] is interpreted in 24-hour form to keep the current AM/PM half-day.
+ * @param minuteStep Minute interval. For example, `5` results in `0, 5, 10, … 55`.
+ * The current minute is coerced down to the nearest step.
+ * @param itemHeight Height of each row in the wheels.
+ * @param visibleItemCount Number of visible rows per wheel. Must be odd (center item is selected).
+ * @param dividerThickness Thickness of the selection window dividers.
+ * @param dividerColor Color of the selection window dividers.
+ * @param fadingEdge Whether to draw a top/bottom fade overlay to mimic iOS-style pickers.
+ * @param haptics Whether to perform haptic feedback when the selected item changes.
+ * @param textStyle Text style used for hour/minute labels.
+ * @param onConfirm If non-null, shows a “Confirm” button and invokes it with the current value.
+ * The callback is invoked only after both wheels have become idle (no ongoing fling/snapping).
+ * @param onCancel If non-null, shows a “Cancel” button and invokes it when pressed.
+ */
 @Composable
 fun TimePicker(
     value: TimeValue,

@@ -19,6 +19,27 @@ import kotlin.math.absoluteValue
 
 private const val REPEAT_BLOCK = 10_000
 
+/**
+ * Internal wheel component used by [com.hellmannratti.timepicker.TimePicker].
+ *
+ * Displays a vertically scrolling list that snaps items to the center “selection window”. The list
+ * is repeated internally to provide an infinite-wheel effect.
+ *
+ * @param items Items to display.
+ * @param selectedIndex Currently selected index in [items].
+ * @param onSelectedIndexChange Called when the centered item changes after scrolling settles.
+ * @param modifier Modifier applied to the root container.
+ * @param itemContent Composable responsible for rendering each item. The [isSelected] flag is
+ * currently always `false` (selection styling is expected to be handled by the caller's layout).
+ * @param itemHeight Height of each row.
+ * @param visibleItemCount Number of visible rows. Must be odd so a single center item exists.
+ * @param dividerThickness Thickness of the two horizontal dividers around the selected row.
+ * @param dividerColor Color of the dividers.
+ * @param fadingEdge Whether to draw a top/bottom fade overlay.
+ * @param haptics Whether to trigger haptic feedback when selection changes.
+ * @param scrollState Optional external [androidx.compose.foundation.lazy.LazyListState] to control
+ * or observe scrolling. If `null`, an internal state is created.
+ */
 @Composable
 internal fun <T> WheelPicker(
     items: List<T>,
